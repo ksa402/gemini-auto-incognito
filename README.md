@@ -15,6 +15,7 @@ Opens Gemini in a temporary chat automatically, with a small on-page switch to g
 
 ## Features
 
+- One shared design in Arabic and English, light or dark with your system
 - Turns on the temporary chat when you open Gemini
 - Small floating switch on the page, which can be minimised
 - Respects your choice when you go back to a normal chat
@@ -41,9 +42,11 @@ temporary chat is stored is decided by Google.
 ```text
 src/                 # the extension
 ├── manifest.json
-├── content/         # script and styles that run on Gemini
-├── icons/
-└── popup/
+├── _locales/        # store name and description translations
+├── content/         # scripts and styles that run on the page
+├── icons/           # extension icons
+├── popup/           # toolbar popup
+└── shared/          # the design and code every popup shares
 tools/package.py     # builds the release zip
 ```
 

@@ -2,81 +2,85 @@
  * Gemini Auto Incognito: toolbar popup logic.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const statusText = document.getElementById('status-text');
-  const returnNormalBtn = document.getElementById('return-normal-btn');
-  const enableIncognitoBtn = document.getElementById('enable-incognito-btn');
-  const autoToggle = document.getElementById('auto-incognito-toggle');
+const WORDS = {
+  ar: {
+    title: 'الوضع الخفي لـ Gemini',
+    purpose: 'يبدأ محادثة مؤقتة تلقائياً',
+    auto: 'التفعيل التلقائي',
+    autoHint: 'عند فتح Gemini',
+    stateIncognito: 'الوضع الخفي مفعّل',
+    stateNormal: 'الوضع العادي',
+    stateAway: 'افتح Gemini للتحكم بالوضع',
+    stateChecking: 'جارٍ التحقق…',
+    toNormal: 'الرجوع للوضع العادي',
+    toIncognito: 'تفعيل الوضع الخفي',
+    open: 'فتح Gemini',
+    failed: 'تعذّر التبديل. افتح محادثة جديدة ثم حاول',
+  },
+  en: {
+    title: 'Gemini Auto Incognito',
+    purpose: 'Starts a temporary chat automatically',
+    auto: 'Turn on automatically',
+    autoHint: 'When Gemini opens',
+    stateIncognito: 'Incognito mode is on',
+    stateNormal: 'Normal mode',
+    stateAway: 'Open Gemini to control the mode',
+    stateChecking: 'Checking…',
+    toNormal: 'Back to normal mode',
+    toIncognito: 'Turn on incognito mode',
+    open: 'Open Gemini',
+    failed: 'Could not switch. Start a new chat and try again',
+  },
+};
 
-  // Load saved autoIncognito setting
-  chrome.storage.local.get(['autoIncognito'], (res) => {
-    autoToggle.checked = typeof res.autoIncognito === 'boolean' ? res.autoIncognito : true;
-  });
+const GEMINI = 'https://gemini.google.com/';
 
-  autoToggle.addEventListener('change', () => {
-    chrome.storage.local.set({ autoIncognito: autoToggle.checked });
-  });
+document.addEventListener('DOMContentLoaded', async () => {
+  const $ = (id) => document.getElementById(id);
+  let tab = null;
+  let stateKey = 'stateChecking';
+  let failed = false;
 
-  function renderState(state) {
-    if (!state) {
-      statusText.textContent = 'افتح صفحة Gemini للتحكم بالوضع';
-      statusText.className = 'status-text inactive';
-      returnNormalBtn.style.display = 'none';
-      enableIncognitoBtn.style.display = 'flex';
-      enableIncognitoBtn.textContent = '🌐 فتح Gemini بالوضع الخفي';
-      enableIncognitoBtn.onclick = () => {
-        chrome.tabs.create({ url: 'https://gemini.google.com/app' });
-      };
+  const ACTIONS = { stateIncognito: 'toNormal', stateNormal: 'toIncognito', stateAway: 'open' };
+
+  function render() {
+    $('state-text').textContent = UI.t(stateKey);
+    $('state').dataset.state =
+      stateKey === 'stateIncognito' ? 'on' : stateKey === 'stateNormal' ? 'warn' : 'idle';
+    const action = ACTIONS[stateKey];
+    $('action').hidden = !action;
+    $('action').textContent = action ? UI.t(action) : '';
+    $('message').textContent = failed ? UI.t('failed') : '';
+    $('message').dataset.kind = failed ? 'error' : '';
+  }
+
+  function show(response) {
+    stateKey = !response ? 'stateAway' : response.isIncognito ? 'stateIncognito' : 'stateNormal';
+    render();
+  }
+
+  const ask = (message) => chrome.tabs.sendMessage(tab.id, message).catch(() => null);
+
+  $('auto').addEventListener('change', (e) => chrome.storage.local.set({ autoIncognito: e.target.checked }));
+
+  $('action').addEventListener('click', async () => {
+    if (stateKey === 'stateAway') {
+      chrome.tabs.create({ url: `${GEMINI}app` });
+      window.close();
       return;
     }
-
-    if (state.isIncognito) {
-      statusText.textContent = 'الوضع الخفي (محادثة مؤقتة) مفعّل';
-      statusText.className = 'status-text';
-      returnNormalBtn.style.display = 'flex';
-      enableIncognitoBtn.style.display = 'none';
-    } else {
-      statusText.textContent = 'الوضع العادي مفعّل حالياً';
-      statusText.className = 'status-text normal';
-      returnNormalBtn.style.display = 'none';
-      enableIncognitoBtn.style.display = 'flex';
-      enableIncognitoBtn.textContent = '🕵️ تفعيل الوضع الخفي الآن';
-      enableIncognitoBtn.onclick = () => switchMode(true);
-    }
-  }
-
-  function queryActiveTab() {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const tab = tabs && tabs[0];
-      if (!tab || !tab.url || !tab.url.startsWith('https://gemini.google.com')) {
-        renderState(null);
-        return;
-      }
-      chrome.tabs.sendMessage(tab.id, { type: 'GET_STATE' }, (response) => {
-        if (chrome.runtime.lastError || !response) {
-          renderState(null);
-          return;
-        }
-        renderState(response);
-      });
-    });
-  }
-
-  function switchMode(incognito) {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const tab = tabs && tabs[0];
-      if (!tab || !tab.id) return;
-      chrome.tabs.sendMessage(tab.id, { type: 'SET_MODE', incognito }, (response) => {
-        if (!chrome.runtime.lastError && response) {
-          renderState(response);
-        }
-      });
-    });
-  }
-
-  returnNormalBtn.addEventListener('click', () => {
-    switchMode(false);
+    const wanted = stateKey === 'stateNormal';
+    $('action').disabled = true;
+    const response = await ask({ type: 'SET_MODE', incognito: wanted });
+    $('action').disabled = false;
+    failed = !response || response.isIncognito !== wanted;
+    show(response);
   });
 
-  queryActiveTab();
+  const stored = await chrome.storage.local.get({ autoIncognito: true });
+  $('auto').checked = stored.autoIncognito;
+  UI.start(WORDS, render);
+
+  [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  show(tab?.url?.startsWith(GEMINI) ? await ask({ type: 'GET_STATE' }) : null);
 });

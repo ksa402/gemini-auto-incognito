@@ -19,9 +19,31 @@
 
   let uiRefs = null;
 
+  const WORDS = {
+    ar: {
+      incognito: 'الوضع الخفي مفعّل',
+      normal: 'الوضع العادي',
+      toNormal: 'الرجوع للوضع العادي',
+      toIncognito: 'تفعيل الوضع الخفي',
+      minimise: 'تصغير',
+      expand: 'تكبير',
+    },
+    en: {
+      incognito: 'Incognito mode is on',
+      normal: 'Normal mode',
+      toNormal: 'Back to normal',
+      toIncognito: 'Go incognito',
+      minimise: 'Minimise',
+      expand: 'Expand',
+    },
+  };
+  // the language picked in the popup, otherwise the browser's
+  let language = (chrome.i18n?.getUILanguage?.() || navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+
   // Load saved preferences
   if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get(['autoIncognito', 'miniPopupMinimized'], (res) => {
+    chrome.storage.local.get(['autoIncognito', 'miniPopupMinimized', 'uiLang'], (res) => {
+      if (WORDS[res.uiLang]) language = res.uiLang;
       if (typeof res.autoIncognito === 'boolean') {
         autoIncognito = res.autoIncognito;
       }
@@ -33,6 +55,10 @@
 
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local') {
+        if (WORDS[changes.uiLang?.newValue]) {
+          language = changes.uiLang.newValue;
+          updateMiniPopupUI(true);
+        }
         if (changes.autoIncognito) {
           autoIncognito = changes.autoIncognito.newValue;
           if (autoIncognito && !manualNormalOverride) {
@@ -186,7 +212,6 @@
 
     const label = document.createElement('span');
     label.className = 'gimp-label';
-    label.textContent = 'الوضع الخفي';
 
     status.appendChild(dot);
     status.appendChild(label);
@@ -194,14 +219,10 @@
     const actionBtn = document.createElement('button');
     actionBtn.type = 'button';
     actionBtn.className = 'gimp-action-btn';
-    actionBtn.title = 'تبديل الوضع';
-    actionBtn.textContent = 'الرجوع للوضع العادي';
 
     const minimizeBtn = document.createElement('button');
     minimizeBtn.type = 'button';
     minimizeBtn.className = 'gimp-minimize-btn';
-    minimizeBtn.title = 'تصغير / تكبير النافذة';
-    minimizeBtn.textContent = '–';
 
     card.appendChild(status);
     card.appendChild(actionBtn);
@@ -243,21 +264,15 @@
     refs.container.classList.toggle('is-incognito', active);
     refs.container.classList.toggle('is-minimized', isMinimized);
 
-    if (active) {
-      refs.label.textContent = 'الوضع الخفي مفعّل 🕵️';
-      refs.actionBtn.textContent = 'الرجوع للوضع العادي';
-    } else {
-      refs.label.textContent = 'الوضع العادي 💬';
-      refs.actionBtn.textContent = 'تفعيل الوضع الخفي';
-    }
-
-    if (isMinimized) {
-      refs.minimizeBtn.textContent = active ? '🕵️' : '💬';
-      refs.minimizeBtn.title = active ? 'الوضع الخفي مفعّل (اضغط للتكبير)' : 'الوضع العادي (اضغط للتكبير)';
-    } else {
-      refs.minimizeBtn.textContent = '–';
-      refs.minimizeBtn.title = 'تصغير النافذة';
-    }
+    const words = WORDS[language];
+    refs.container.dir = language === 'ar' ? 'rtl' : 'ltr';
+    refs.container.lang = language;
+    refs.label.textContent = active ? words.incognito : words.normal;
+    refs.actionBtn.textContent = active ? words.toNormal : words.toIncognito;
+    // minimised, only the status dot remains and pressing it brings the rest back
+    refs.minimizeBtn.textContent = isMinimized ? '' : '–';
+    refs.minimizeBtn.title = isMinimized ? `${refs.label.textContent} (${words.expand})` : words.minimise;
+    refs.minimizeBtn.setAttribute('aria-label', refs.minimizeBtn.title);
   }
 
   function tick() {

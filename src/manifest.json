@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Gemini Auto Incognito (الوضع الخفي التلقائي)",
-  "version": "1.0.1",
-  "description": "تفعيل المحادثة المؤقتة (الوضع الخفي) تلقائياً عند فتح Gemini مع نافذة مصغرة للرجوع للوضع العادي يدوياً.",
+  "default_locale": "en",
+  "name": "__MSG_appName__",
+  "version": "1.1.0",
+  "description": "__MSG_appDesc__",
   "permissions": ["storage"],
   "host_permissions": ["https://gemini.google.com/*"],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Gemini الوضع الخفي",
+    "default_title": "__MSG_appName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

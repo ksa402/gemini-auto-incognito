@@ -1,3 +1,15 @@
+## الجديد
+
+- تصميم موحد جديد، بالعربية والإنجليزية، ويتبع الوضع الفاتح أو الداكن في جهازك.
+- الزر داخل صفحة Gemini بنفس التصميم وبلغتك.
+- رسالة عند تعذر تبديل الوضع.
+
+## What's new
+
+- New shared design, in Arabic and English, following your light or dark system theme.
+- The on-page switch shares the design and your language.
+- A message when the mode cannot be switched.
+
 ## التثبيت
 
 1. نزّل ملف zip من الأسفل وفك ضغطه في مجلد ثابت (لا تحذفه بعد التثبيت).
