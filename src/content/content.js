@@ -14,7 +14,7 @@
 
   let renderedState = {
     active: null,
-    minimized: null
+    minimized: null,
   };
 
   let uiRefs = null;
@@ -61,8 +61,14 @@
   function isTempChatActive() {
     if (document.querySelector('chat-window.is-temporary-chat')) return true;
     if (document.querySelector('temp-chat-button .temp-chat-on, .temp-chat-button.temp-chat-on')) return true;
-    if (document.querySelector('temp-chat-button mat-icon[data-mat-icon-name="close"], temp-chat-button mat-icon[fonticon="close"]')) return true;
-    if (document.querySelector('zero-state-v2 .temporary-chat-card, .temporary-chat-card-container')) return true;
+    if (
+      document.querySelector(
+        'temp-chat-button mat-icon[data-mat-icon-name="close"], temp-chat-button mat-icon[fonticon="close"]',
+      )
+    )
+      return true;
+    if (document.querySelector('zero-state-v2 .temporary-chat-card, .temporary-chat-card-container'))
+      return true;
     return false;
   }
 
@@ -73,7 +79,7 @@
       'gem-icon-button.temp-chat-button button',
       'button[jslog*="274589"]',
       'button[aria-label="محادثة مؤقتة"]',
-      'button[aria-label*="Temporary chat" i]'
+      'button[aria-label*="Temporary chat" i]',
     ];
 
     for (const sel of selectors) {
@@ -142,15 +148,20 @@
   }
 
   // Respect user's manual click on Gemini's native temp-chat button
-  document.addEventListener('click', (e) => {
-    if (!e.isTrusted) return;
-    const tempBtn = e.target.closest && e.target.closest('temp-chat-button, [data-test-id="temp-chat-button-container"]');
-    if (tempBtn) {
-      manualNormalOverride = isTempChatActive();
-      autoActivatedForCurrentUrl = true;
-      setTimeout(() => updateMiniPopupUI(true), 300);
-    }
-  }, true);
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!e.isTrusted) return;
+      const tempBtn =
+        e.target.closest && e.target.closest('temp-chat-button, [data-test-id="temp-chat-button-container"]');
+      if (tempBtn) {
+        manualNormalOverride = isTempChatActive();
+        autoActivatedForCurrentUrl = true;
+        setTimeout(() => updateMiniPopupUI(true), 300);
+      }
+    },
+    true,
+  );
 
   /**
    * Builds the floating Mini-Popup using safe DOM APIs (no innerHTML, CSP/TrustedTypes compliant)
@@ -242,9 +253,7 @@
 
     if (isMinimized) {
       refs.minimizeBtn.textContent = active ? '🕵️' : '💬';
-      refs.minimizeBtn.title = active
-        ? 'الوضع الخفي مفعّل (اضغط للتكبير)'
-        : 'الوضع العادي (اضغط للتكبير)';
+      refs.minimizeBtn.title = active ? 'الوضع الخفي مفعّل (اضغط للتكبير)' : 'الوضع العادي (اضغط للتكبير)';
     } else {
       refs.minimizeBtn.textContent = '–';
       refs.minimizeBtn.title = 'تصغير النافذة';
@@ -271,7 +280,7 @@
           isIncognito: isTempChatActive(),
           autoIncognito,
           manualNormalOverride,
-          hasButton: !!findTempChatButton()
+          hasButton: !!findTempChatButton(),
         });
         return true;
       }
@@ -282,7 +291,7 @@
             ok,
             isIncognito: isTempChatActive(),
             autoIncognito,
-            manualNormalOverride
+            manualNormalOverride,
           });
         }, 300);
         return true;

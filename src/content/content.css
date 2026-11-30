@@ -27,7 +27,9 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 6px 10px 6px 8px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(168, 199, 250, 0.08);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(168, 199, 250, 0.08);
   color: #e3e3e3;
   font-size: 12.5px;
   transition: all 0.25s ease;
@@ -35,7 +37,9 @@
 
 #gemini-incognito-mini-popup.is-incognito .gimp-card {
   border-color: rgba(168, 199, 250, 0.35);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(138, 180, 248, 0.18);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(138, 180, 248, 0.18);
 }
 
 .gimp-status {
@@ -79,7 +83,10 @@
   padding: 5px 12px;
   border-radius: 999px;
   white-space: nowrap;
-  transition: background 0.2s ease, transform 0.1s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    color 0.2s ease;
 }
 
 .gimp-action-btn:hover {
@@ -117,7 +124,9 @@
   font-size: 14px;
   line-height: 1;
   padding: 0;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .gimp-minimize-btn:hover {

@@ -3,12 +3,8 @@
   "name": "Gemini Auto Incognito (الوضع الخفي التلقائي)",
   "version": "1.0.1",
   "description": "تفعيل المحادثة المؤقتة (الوضع الخفي) تلقائياً عند فتح Gemini مع نافذة مصغرة للرجوع للوضع العادي يدوياً.",
-  "permissions": [
-    "storage"
-  ],
-  "host_permissions": [
-    "https://gemini.google.com/*"
-  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://gemini.google.com/*"],
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "Gemini الوضع الخفي",
@@ -27,15 +23,9 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://gemini.google.com/*"
-      ],
-      "css": [
-        "content/content.css"
-      ],
-      "js": [
-        "content/content.js"
-      ],
+      "matches": ["https://gemini.google.com/*"],
+      "css": ["content/content.css"],
+      "js": ["content/content.js"],
       "run_at": "document_idle"
     }
   ]
