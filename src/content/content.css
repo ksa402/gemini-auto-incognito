@@ -1,4 +1,7 @@
-/* Styles for Gemini Auto Incognito Floating Mini-Popup */
+/**
+ * Gemini Auto Incognito: styles injected into the page.
+ */
+
 #gemini-incognito-mini-popup {
   position: fixed;
   bottom: 20px;

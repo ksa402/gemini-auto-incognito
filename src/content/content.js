@@ -1,3 +1,7 @@
+/**
+ * Gemini Auto Incognito: content script.
+ */
+
 (() => {
   'use strict';
 

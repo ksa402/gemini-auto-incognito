@@ -1,3 +1,7 @@
+/**
+ * Gemini Auto Incognito: toolbar popup logic.
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
   const statusText = document.getElementById('status-text');
   const returnNormalBtn = document.getElementById('return-normal-btn');
