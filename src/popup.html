@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini الوضع الخفي</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <div class="logo-badge">🕵️</div>
+      <div class="header-text">
+        <h1>Gemini الوضع الخفي</h1>
+        <p id="status-text" class="status-text">جارٍ التحقق من الحالة...</p>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <button id="return-normal-btn" class="btn btn-normal" type="button">
+        💬 الرجوع للوضع العادي
+      </button>
+      <button id="enable-incognito-btn" class="btn btn-incognito" type="button" style="display: none;">
+        🕵️ تفعيل الوضع الخفي الآن
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <label class="toggle-row" for="auto-incognito-toggle">
+      <span class="toggle-label">تفعيل تلقائي عند دخول Gemini</span>
+      <input type="checkbox" id="auto-incognito-toggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Styles for Gemini Auto Incognito Floating Mini-Popup */
+#gemini-incognito-mini-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999999;
+  font-family: 'Google Sans', 'Segoe UI', Tahoma, sans-serif;
+  direction: rtl;
+  user-select: none;
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+#gemini-incognito-mini-popup * {
+  box-sizing: border-box;
+}
+
+.gimp-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(24, 25, 28, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 6px 10px 6px 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(168, 199, 250, 0.08);
+  color: #e3e3e3;
+  font-size: 12.5px;
+  transition: all 0.25s ease;
+}
+
+#gemini-incognito-mini-popup.is-incognito .gimp-card {
+  border-color: rgba(168, 199, 250, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(138, 180, 248, 0.18);
+}
+
+.gimp-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.gimp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa0a6;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+#gemini-incognito-mini-popup.is-incognito .gimp-dot {
+  background: #a8c7fa;
+  box-shadow: 0 0 8px #a8c7fa;
+}
+
+.gimp-label {
+  font-weight: 500;
+  color: #e3e3e3;
+  letter-spacing: 0.1px;
+}
+
+.gimp-action-btn {
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: rgba(168, 199, 250, 0.16);
+  color: #a8c7fa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.1s ease, color 0.2s ease;
+}
+
+.gimp-action-btn:hover {
+  background: rgba(168, 199, 250, 0.28);
+  color: #d3e3fd;
+}
+
+.gimp-action-btn:active {
+  transform: scale(0.96);
+}
+
+#gemini-incognito-mini-popup:not(.is-incognito) .gimp-action-btn {
+  background: rgba(129, 201, 149, 0.16);
+  color: #81c995;
+}
+
+#gemini-incognito-mini-popup:not(.is-incognito) .gimp-action-btn:hover {
+  background: rgba(129, 201, 149, 0.28);
+  color: #ceead6;
+}
+
+.gimp-minimize-btn {
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+  color: #9aa0a6;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gimp-minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Minimized state */
+#gemini-incognito-mini-popup.is-minimized .gimp-status,
+#gemini-incognito-mini-popup.is-minimized .gimp-action-btn {
+  display: none;
+}
+
+#gemini-incognito-mini-popup.is-minimized .gimp-card {
+  padding: 6px;
+  border-radius: 50%;
+}
+
+#gemini-incognito-mini-popup.is-minimized .gimp-minimize-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
