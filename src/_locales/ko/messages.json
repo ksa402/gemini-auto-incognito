@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Gemini 자동 시크릿"
+  },
+  "appDesc": {
+    "message": "Gemini를 열면 임시 채팅을 시작하고, 페이지의 스위치로 일반 모드로 돌아갈 수 있습니다."
+  }
+}

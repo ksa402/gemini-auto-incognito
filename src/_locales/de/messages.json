@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Gemini Auto-Inkognito"
+  },
+  "appDesc": {
+    "message": "Startet beim Öffnen von Gemini einen temporären Chat, mit einem Schalter auf der Seite zurück zum normalen Modus."
+  }
+}

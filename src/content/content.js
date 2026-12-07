@@ -36,9 +36,138 @@
       minimise: 'Minimise',
       expand: 'Expand',
     },
+    es: {
+      incognito: 'Modo incógnito activado',
+      normal: 'Modo normal',
+      toNormal: 'Volver al modo normal',
+      toIncognito: 'Pasar a incógnito',
+      minimise: 'Minimizar',
+      expand: 'Expandir',
+    },
+    pt: {
+      incognito: 'Modo anônimo ativado',
+      normal: 'Modo normal',
+      toNormal: 'Voltar ao normal',
+      toIncognito: 'Ficar anônimo',
+      minimise: 'Minimizar',
+      expand: 'Expandir',
+    },
+    fr: {
+      incognito: 'Mode navigation privée activé',
+      normal: 'Mode normal',
+      toNormal: 'Revenir au mode normal',
+      toIncognito: 'Passer en privé',
+      minimise: 'Réduire',
+      expand: 'Agrandir',
+    },
+    de: {
+      incognito: 'Inkognitomodus ist an',
+      normal: 'Normaler Modus',
+      toNormal: 'Zurück zum normalen Modus',
+      toIncognito: 'Inkognito starten',
+      minimise: 'Minimieren',
+      expand: 'Erweitern',
+    },
+    it: {
+      incognito: 'Modalità in incognito attiva',
+      normal: 'Modalità normale',
+      toNormal: 'Torna alla modalità normale',
+      toIncognito: 'Passa in incognito',
+      minimise: 'Riduci',
+      expand: 'Espandi',
+    },
+    tr: {
+      incognito: 'Gizli mod açık',
+      normal: 'Normal mod',
+      toNormal: 'Normal moda dön',
+      toIncognito: 'Gizli moda geç',
+      minimise: 'Küçült',
+      expand: 'Genişlet',
+    },
+    id: {
+      incognito: 'Mode penyamaran aktif',
+      normal: 'Mode normal',
+      toNormal: 'Kembali ke mode normal',
+      toIncognito: 'Masuk mode penyamaran',
+      minimise: 'Perkecil',
+      expand: 'Perbesar',
+    },
+    fil: {
+      incognito: 'Naka-on ang incognito mode',
+      normal: 'Normal na mode',
+      toNormal: 'Bumalik sa normal',
+      toIncognito: 'Mag-incognito',
+      minimise: 'I-minimize',
+      expand: 'Palakihin',
+    },
+    ru: {
+      incognito: 'Режим инкогнито включён',
+      normal: 'Обычный режим',
+      toNormal: 'Вернуться в обычный режим',
+      toIncognito: 'Включить инкогнито',
+      minimise: 'Свернуть',
+      expand: 'Развернуть',
+    },
+    zh: {
+      incognito: '无痕模式已开启',
+      normal: '普通模式',
+      toNormal: '返回普通模式',
+      toIncognito: '切换到无痕模式',
+      minimise: '最小化',
+      expand: '展开',
+    },
+    ja: {
+      incognito: 'シークレットモードがオンです',
+      normal: '通常モード',
+      toNormal: '通常モードに戻る',
+      toIncognito: 'シークレットにする',
+      minimise: '最小化',
+      expand: '展開',
+    },
+    ko: {
+      incognito: '시크릿 모드 켜짐',
+      normal: '일반 모드',
+      toNormal: '일반 모드로 돌아가기',
+      toIncognito: '시크릿 모드로 전환',
+      minimise: '최소화',
+      expand: '펼치기',
+    },
+    fa: {
+      incognito: 'حالت ناشناس روشن است',
+      normal: 'حالت عادی',
+      toNormal: 'بازگشت به حالت عادی',
+      toIncognito: 'رفتن به حالت ناشناس',
+      minimise: 'کوچک کردن',
+      expand: 'بزرگ کردن',
+    },
+    hi: {
+      incognito: 'गुप्त मोड चालू है',
+      normal: 'सामान्य मोड',
+      toNormal: 'सामान्य मोड पर लौटें',
+      toIncognito: 'गुप्त मोड चालू करें',
+      minimise: 'छोटा करें',
+      expand: 'बड़ा करें',
+    },
+    bn: {
+      incognito: 'ছদ্মবেশী মোড চালু',
+      normal: 'সাধারণ মোড',
+      toNormal: 'সাধারণ মোডে ফিরুন',
+      toIncognito: 'ছদ্মবেশী মোড চালু করুন',
+      minimise: 'ছোট করুন',
+      expand: 'বড় করুন',
+    },
+    ur: {
+      incognito: 'پوشیدہ موڈ چالو ہے',
+      normal: 'عام موڈ',
+      toNormal: 'عام موڈ پر واپس جائیں',
+      toIncognito: 'پوشیدہ موڈ چالو کریں',
+      minimise: 'چھوٹا کریں',
+      expand: 'بڑا کریں',
+    },
   };
   // the language picked in the popup, otherwise the browser's
-  let language = (chrome.i18n?.getUILanguage?.() || navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  const browser = (chrome.i18n?.getUILanguage?.() || navigator.language || 'en').toLowerCase().split(/[-_]/)[0];
+  let language = WORDS[browser] ? browser : 'en';
 
   // Load saved preferences
   if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
@@ -265,7 +394,7 @@
     refs.container.classList.toggle('is-minimized', isMinimized);
 
     const words = WORDS[language];
-    refs.container.dir = language === 'ar' ? 'rtl' : 'ltr';
+    refs.container.dir = ['ar', 'ur', 'fa'].includes(language) ? 'rtl' : 'ltr';
     refs.container.lang = language;
     refs.label.textContent = active ? words.incognito : words.normal;
     refs.actionBtn.textContent = active ? words.toNormal : words.toIncognito;

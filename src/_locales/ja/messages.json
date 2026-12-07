@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Gemini 自動シークレット"
+  },
+  "appDesc": {
+    "message": "Gemini を開くと一時チャットを開始。ページ上のスイッチで通常モードに戻せます。"
+  }
+}

@@ -17,7 +17,7 @@ Opens Gemini in a temporary chat automatically, with a small on-page switch to g
 
 ## Features
 
-- One shared design in Arabic and English, light or dark with your system
+- 18 languages: Arabic, English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian, Filipino, Russian, Chinese, Japanese, Korean, Hindi, Bengali, Urdu and Persian; light or dark with your system
 - Turns on the temporary chat when you open Gemini
 - Small floating switch on the page, which can be minimised
 - Respects your choice when you go back to a normal chat

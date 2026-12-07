@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Gemini Incognito Automatico"
+  },
+  "appDesc": {
+    "message": "Avvia una chat temporanea all'apertura di Gemini, con un interruttore nella pagina per tornare alla modalità normale."
+  }
+}

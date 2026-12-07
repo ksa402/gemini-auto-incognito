@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Gemini 自动无痕"
+  },
+  "appDesc": {
+    "message": "打开 Gemini 时自动开始临时对话，页面上的开关可切回普通模式。"
+  }
+}
