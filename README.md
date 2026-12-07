@@ -13,6 +13,8 @@ Opens Gemini in a temporary chat automatically, with a small on-page switch to g
 
 > **بالعربية:** تفعيل المحادثة المؤقتة (الوضع الخفي) تلقائياً عند فتح Gemini، مع نافذة مصغرة للرجوع للوضع العادي.
 
+![Screenshot](store/screenshot1_1280x800.png)
+
 ## Features
 
 - One shared design in Arabic and English, light or dark with your system
@@ -20,6 +22,8 @@ Opens Gemini in a temporary chat automatically, with a small on-page switch to g
 - Small floating switch on the page, which can be minimised
 - Respects your choice when you go back to a normal chat
 - Automatic activation can be turned off from the popup
+
+![Screenshot](store/screenshot2_1280x800.png)
 
 ## Install
 
